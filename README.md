@@ -19,7 +19,7 @@ The service outputs Earth-centered Earth-fixed or geodetic coordinates with elli
 | `AUTO_WGS84` | Legacy WGS84(G2139) output at the midpoint of the observation year. See Section 4. |
 | `BRDC` | Broadcast ephemeris data; this is not a coordinate-frame output. |
 | `XXX-label` | **Planned release.** Optional regional coordinate systems, one mountpoint per system, offered only on the regional server of country XXX (three-letter country code; label = coordinate system name), for example `AUS-GDA94` on the Australian server. The `AUTO` outputs in Section 2 are unchanged. The systems and their differences from `AUTO` are in Section 2.3; systems not yet confirmed are in Section 2.4. Mountpoint names are provisional. |
-| `NATRF2022` | North America plate-fixed test service using NATRF2022. Confirm the coordinate epoch in service metadata. |
+| `NATRF2022` | Test service for the four NGS 2022 plate-fixed frames, at epoch 2020.0. Use this mountpoint for all four. The base station location sets the frame: NATRF2022 in the mainland United States, Alaska and Canada; PATRF2022 in Hawaii; CATRF2022 in Puerto Rico and the U.S. Virgin Islands; MATRF2022 in Guam and the Northern Mariana Islands. NGS still lists these frames as beta [R3]. |
 | `SIRGAS2000(YYYY.5)` | South America test service using SIRGAS2000 at the midpoint of the named year. |
 
 Mountpoint availability and coverage are operational service properties and may differ from the transformation catalogue below.
@@ -48,7 +48,7 @@ The servers use NTRIP 1.0 and require the rover to send an NMEA GGA position, as
 | 2 | United States - Hawaii | `USA` | `NAD83(PA11)(2010.00)` | NAD83(PA11), epoch 2010.0 | NGS transformation; selected geographically within the USA route [R2]. |
 | 3 | Guam and Northern Mariana Islands | `GUM`, `MNP` | `NAD83(MA11)(2010.00)` | NAD83(MA11), epoch 2010.0 | NGS transformation [R2]. |
 | 4 | American Samoa | `ASM` | `NAD83(PA11)(2010.00)` | NAD83(PA11), epoch 2010.0 | NGS plate assignment [R2]. |
-| 5 | Puerto Rico and U.S. Virgin Islands | `PRI`, `VIR` | `NAD83(2011)(2010.00)` | NAD83(2011), epoch 2010.0 | Production default during NSRS modernization. CATRF2022 remains a separate experimental transformation [R2, R31]. |
+| 5 | Puerto Rico and U.S. Virgin Islands | `PRI`, `VIR` | `NAD83(2011)(2010.00)` | NAD83(2011), epoch 2010.0 | Production default during NSRS modernization. To test CATRF2022, use the `NATRF2022` mountpoint [R2, R3, R31]. |
 | 6 | Canada | `CAN` | `NAD83(CSRS)v8(2010.00)` | NAD83(CSRS)v8, epoch 2010.0 | EPSG operation 10415 at the common epoch. When no station velocity is supplied, the velocity comes from the NRCan NAD83v80VG grid. Provincial epochs are offered by the planned optional mountpoint `CAN-CSRS-PROV` on the Canadian server (Section 2.3) [R4, R5]. |
 | 7 | Mexico | `MEX` | `ITRF2008(2010.00)` | ITRF2008, epoch 2010.0 | Configured to the RGNA reference frame; validate against current INEGI products [R16]. |
 | 8 | Costa Rica | `CRI`, `COS` | `CR-SIRGAS(2014.59)` | ITRF2008/IGb08, epoch 2014.59 | Official reference epoch; distinct from the operational ITRF2014 epoch 2019.24 [R7, R17]. |
